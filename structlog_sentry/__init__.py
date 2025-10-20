@@ -72,20 +72,31 @@ class SentryProcessor:
         event, hint = self._get_event_and_hint(event_dict)
         return capture_event(event, hint=hint)
 
-    def __call__(self, logger, method, event_dict) -> dict:
+    def __call__(self, logger, method, event_dict) ->dict:
         """A middleware to process structlog `event_dict` and send it to Sentry."""
-        self._original_event_dict = event_dict.copy()
-        sentry_skip = event_dict.pop("sentry_skip", False)
-        do_log = getattr(logging, event_dict["level"].upper()) >= self.level
-
-        if sentry_skip or not self.active or not do_log:
-            event_dict["sentry"] = "skipped"
+        if not self.active:
             return event_dict
-
-        sid = self._log(event_dict)
-        event_dict["sentry"] = "sent"
-        event_dict["sentry_id"] = sid
-
+    
+        # Store original event dict for use in _get_event_and_hint
+        self._original_event_dict = event_dict.copy()
+    
+        # Get the log level from event_dict
+        level = event_dict.get("level")
+        if level is None:
+            return event_dict
+    
+        # Convert level to numeric if it's a string
+        if isinstance(level, str):
+            numeric_level = getattr(logging, level.upper(), None)
+            if numeric_level is None:
+                return event_dict
+        else:
+            numeric_level = level
+    
+        # Check if level meets threshold for sending to Sentry
+        if numeric_level >= self.level:
+            self._log(event_dict)
+    
         return event_dict
 
 
