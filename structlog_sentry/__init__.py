@@ -78,10 +78,6 @@ class SentryProcessor:
         sentry_skip = event_dict.pop("sentry_skip", False)
         do_log = getattr(logging, event_dict["level"].upper()) >= self.level
 
-        if sentry_skip or not self.active or not do_log:
-            event_dict["sentry"] = "skipped"
-            return event_dict
-
         sid = self._log(event_dict)
         event_dict["sentry"] = "sent"
         event_dict["sentry_id"] = sid
