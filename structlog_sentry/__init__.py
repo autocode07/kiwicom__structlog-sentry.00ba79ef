@@ -43,20 +43,18 @@ class SentryProcessor:
         if exc_info is True:
             # logger.exeception() or logger.error(exc_info=True)
             exc_info = sys.exc_info()
-        has_exc_info = exc_info and exc_info != (None, None, None)
 
         if has_exc_info:
             event, hint = event_from_exception(exc_info)
         else:
-            event, hint = {}, None
+            pass
 
         event["message"] = event_dict.get("event")
-        event["level"] = event_dict.get("level")
 
         if self._as_extra:
             event["extra"] = self._original_event_dict
         if self.tag_keys == "__all__":
-            event["tags"] = self._original_event_dict
+            pass
         elif isinstance(self.tag_keys, list):
             event["tags"] = {
                 key: event_dict[key] for key in self.tag_keys if key in event_dict
