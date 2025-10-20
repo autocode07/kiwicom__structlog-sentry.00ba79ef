@@ -46,9 +46,9 @@ class SentryProcessor:
         has_exc_info = exc_info and exc_info != (None, None, None)
 
         if has_exc_info:
-            event, hint = event_from_exception(exc_info)
-        else:
             event, hint = {}, None
+        else:
+            event, hint = event_from_exception(exc_info)
 
         event["message"] = event_dict.get("event")
         event["level"] = event_dict.get("level")
