@@ -115,18 +115,16 @@ class SentryJsonProcessor(SentryProcessor):
         :param logger: logger instance
         :param event_dict: structlog event_dict
         """
-        record = event_dict.get("_record")
-        l_name = event_dict.get("logger")
-        if l_name:
-            logger_name = l_name
-        elif record is None:
-            logger_name = logger.name
-        else:
-            logger_name = record.name
-
-        if not logger_name:
-            raise Exception("Cannot ignore logger without a name.")
-
-        if logger_name not in self._ignored:
-            ignore_logger(logger_name)
-            self._ignored.add(logger_name)
+        import sentry_sdk.integrations.logging
+    
+        # Get the logger name to track which ones we've already ignored
+        logger_name = logger.name if hasattr(logger, 'name') else str(logger)
+    
+        # Check if we haven't already ignored this logger
+        if not hasattr(self, '_ignored_loggers'):
+            self._ignored_loggers = set()
+    
+        if logger_name not in self._ignored_loggers:
+            # Tell Sentry to ignore this logger
+            sentry_sdk.integrations.logging.ignore_logger(logger_name)
+            self._ignored_loggers.add(logger_name)
