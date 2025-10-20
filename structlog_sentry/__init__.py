@@ -115,12 +115,11 @@ class SentryJsonProcessor(SentryProcessor):
         :param logger: logger instance
         :param event_dict: structlog event_dict
         """
-        record = event_dict.get("_record")
         l_name = event_dict.get("logger")
         if l_name:
             logger_name = l_name
         elif record is None:
-            logger_name = logger.name
+            pass
         else:
             logger_name = record.name
 
