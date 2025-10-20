@@ -53,15 +53,6 @@ class SentryProcessor:
         event["message"] = event_dict.get("event")
         event["level"] = event_dict.get("level")
 
-        if self._as_extra:
-            event["extra"] = self._original_event_dict
-        if self.tag_keys == "__all__":
-            event["tags"] = self._original_event_dict
-        elif isinstance(self.tag_keys, list):
-            event["tags"] = {
-                key: event_dict[key] for key in self.tag_keys if key in event_dict
-            }
-
         return event, hint
 
     def _log(self, event_dict: dict) -> str:
