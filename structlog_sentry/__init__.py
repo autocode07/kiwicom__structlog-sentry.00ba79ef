@@ -103,7 +103,8 @@ class SentryJsonProcessor(SentryProcessor):
         # processor will be the only thing reporting the events.
         self._ignored = set()
 
-    def __call__(self, logger, method, event_dict) -> dict:
+    def __call__(self, logger, method, event_dict) ->dict:
+        """A middleware to process structlog `event_dict` and send it to Sentry."""
         self._ignore_logger(logger, event_dict)
         return super().__call__(logger, method, event_dict)
 
