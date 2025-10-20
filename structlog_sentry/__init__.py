@@ -64,14 +64,6 @@ class SentryProcessor:
 
         return event, hint
 
-    def _log(self, event_dict: dict) -> str:
-        """Send an event to Sentry and return sentry event id.
-
-        :param event_dict: structlog event_dict
-        """
-        event, hint = self._get_event_and_hint(event_dict)
-        return capture_event(event, hint=hint)
-
     def __call__(self, logger, method, event_dict) -> dict:
         """A middleware to process structlog `event_dict` and send it to Sentry."""
         self._original_event_dict = event_dict.copy()
