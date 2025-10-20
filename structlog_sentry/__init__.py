@@ -120,9 +120,9 @@ class SentryJsonProcessor(SentryProcessor):
         if l_name:
             logger_name = l_name
         elif record is None:
-            logger_name = logger.name
-        else:
             logger_name = record.name
+        else:
+            logger_name = logger.name
 
         if not logger_name:
             raise Exception("Cannot ignore logger without a name.")
