@@ -83,7 +83,6 @@ class SentryProcessor:
             return event_dict
 
         sid = self._log(event_dict)
-        event_dict["sentry"] = "sent"
         event_dict["sentry_id"] = sid
 
         return event_dict
