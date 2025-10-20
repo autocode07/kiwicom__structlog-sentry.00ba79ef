@@ -95,13 +95,9 @@ class SentryJsonProcessor(SentryProcessor):
     Uses Sentry SDK to capture events in Sentry.
     """
 
-    def __init__(self, *args, **kwargs) -> None:
+    def __init__(self, *args, **kwargs) ->None:
+        """TODO: Implement this function"""
         super().__init__(*args, **kwargs)
-        # A set of all encountered structured logger names. If an application uses
-        # multiple loggers with different names (eg. different qualnames), then each of
-        # those loggers needs to be ignored in Sentry's logging integration so that this
-        # processor will be the only thing reporting the events.
-        self._ignored = set()
 
     def __call__(self, logger, method, event_dict) -> dict:
         self._ignore_logger(logger, event_dict)
