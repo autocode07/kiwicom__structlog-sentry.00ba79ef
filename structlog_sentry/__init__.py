@@ -13,26 +13,9 @@ class SentryProcessor:
     Uses Sentry SDK to capture events in Sentry.
     """
 
-    def __init__(
-        self,
-        level: int = logging.WARNING,
-        active: bool = True,
-        as_extra: bool = True,
-        tag_keys: Union[List[str], str] = None,
-    ) -> None:
-        """
-        :param level: events of this or higher levels will be reported to Sentry.
-        :param active: a flag to make this processor enabled/disabled.
-        :param as_extra: send `event_dict` as extra info to Sentry.
-        :param tag_keys: a list of keys. If any if these keys appear in `event_dict`,
-            the key and its corresponding value in `event_dict` will be used as Sentry
-            event tags. use `"__all__"` to report all key/value pairs of event as tags.
-        """
-        self.level = level
-        self.active = active
-        self.tag_keys = tag_keys
-        self._as_extra = as_extra
-        self._original_event_dict = None
+    def __init__(self, *args, **kwargs) -> None:
+        """TODO: Implement this function"""
+        super().__init__(*args, **kwargs)
 
     def _get_event_and_hint(self, event_dict: dict) -> Tuple[dict, Optional[str]]:
         """Create a sentry event and hint from structlog `event_dict` and sys.exc_info.
@@ -64,13 +47,13 @@ class SentryProcessor:
 
         return event, hint
 
-    def _log(self, event_dict: dict) -> str:
+    def _log(self, event_dict: dict) ->str:
         """Send an event to Sentry and return sentry event id.
 
         :param event_dict: structlog event_dict
         """
-        event, hint = self._get_event_and_hint(event_dict)
-        return capture_event(event, hint=hint)
+        """TODO: Implement this function"""
+        pass
 
     def __call__(self, logger, method, event_dict) -> dict:
         """A middleware to process structlog `event_dict` and send it to Sentry."""
@@ -95,19 +78,15 @@ class SentryJsonProcessor(SentryProcessor):
     Uses Sentry SDK to capture events in Sentry.
     """
 
-    def __init__(self, *args, **kwargs) -> None:
-        super().__init__(*args, **kwargs)
-        # A set of all encountered structured logger names. If an application uses
-        # multiple loggers with different names (eg. different qualnames), then each of
-        # those loggers needs to be ignored in Sentry's logging integration so that this
-        # processor will be the only thing reporting the events.
-        self._ignored = set()
+    def __init__(self, *args, **kwargs) ->None:
+        """TODO: Implement this function"""
+        pass
 
-    def __call__(self, logger, method, event_dict) -> dict:
-        self._ignore_logger(logger, event_dict)
-        return super().__call__(logger, method, event_dict)
+    def __call__(self, logger, method, event_dict) ->dict:
+        """TODO: Implement this function"""
+        pass
 
-    def _ignore_logger(self, logger, event_dict: dict) -> None:
+    def _ignore_logger(self, logger, event_dict: dict) ->None:
         """Tell Sentry to ignore logger, if we haven't already.
 
         This is temporary workaround to prevent duplication of a JSON event in Sentry.
@@ -115,18 +94,5 @@ class SentryJsonProcessor(SentryProcessor):
         :param logger: logger instance
         :param event_dict: structlog event_dict
         """
-        record = event_dict.get("_record")
-        l_name = event_dict.get("logger")
-        if l_name:
-            logger_name = l_name
-        elif record is None:
-            logger_name = logger.name
-        else:
-            logger_name = record.name
-
-        if not logger_name:
-            raise Exception("Cannot ignore logger without a name.")
-
-        if logger_name not in self._ignored:
-            ignore_logger(logger_name)
-            self._ignored.add(logger_name)
+        """TODO: Implement this function"""
+        pass
